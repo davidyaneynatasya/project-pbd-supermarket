@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Barang')
-@section('header', 'Edit Data Barang #' . $barang->idbarang)
+@section('header', 'Edit Data Barang ' . $barang->idbarang)
 @section('subheader', 'Perbarui informasi barang dan statusnya')
 
 @section('header-action')
@@ -33,6 +33,23 @@
                             {{ $s->nama_satuan }}
                         </option>
                     @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="jenis" class="block text-sm font-medium text-slate-700">Jenis</label>
+                @php
+                    $currentJenis = strtoupper(trim((string) old('jenis', $barang->jenis ?? '')));
+                @endphp
+                <select
+                    name="jenis"
+                    id="jenis"
+                    class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"
+                    required
+                >
+                    <option value="">-- Pilih Jenis --</option>
+                    <option value="M" {{ $currentJenis === 'M' ? 'selected' : '' }}>Makanan (M)</option>
+                    <option value="N" {{ $currentJenis === 'N' ? 'selected' : '' }}>Non Makanan (N)</option>
                 </select>
             </div>
 

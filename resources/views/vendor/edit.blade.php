@@ -3,7 +3,7 @@
 @php $idVendor = $vendor->idvendor ?? ($vendor->id ?? ''); @endphp
 
 @section('title', 'Edit Vendor')
-@section('header', 'Edit Data Vendor #' . $idVendor)
+@section('header', 'Edit Data Vendor' . $idVendor)
 @section('subheader', 'Perbarui informasi pemasok / vendor')
 
 @section('header-action')
@@ -32,10 +32,9 @@
                     <select name="badan_hukum"
                             class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
                         <option value="">-- Pilih / Kosongkan --</option>
-                        <option value="PT" {{ $bh === 'PT' ? 'selected' : '' }}>PT</option>
-                        <option value="CV" {{ $bh === 'CV' ? 'selected' : '' }}>CV</option>
-                        <option value="UD" {{ $bh === 'UD' ? 'selected' : '' }}>UD</option>
-                        <option value="Firma" {{ $bh === 'Firma' ? 'selected' : '' }}>Firma</option>
+                        <option value="P" {{ $bh === 'P' ? 'selected' : '' }}>P</option>
+                        <option value="C" {{ $bh === 'C' ? 'selected' : '' }}>C</option>
+                        <option value="U" {{ $bh === 'U' ? 'selected' : '' }}>U</option>
                     </select>
                 </div>
 

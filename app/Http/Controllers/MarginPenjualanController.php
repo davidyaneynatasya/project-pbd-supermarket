@@ -68,6 +68,17 @@ class MarginPenjualanController extends Controller
     {
         $margin = MarginPenjualan::findOrFail($id);
 
+        $idUser = (int) (
+            session('auth_user.iduser')
+            ?? session('auth_user.id')
+            ?? $margin->iduser
+            ?? 0
+        );
+
+        if ($idUser > 0 && !$request->filled('iduser')) {
+        $request->merge(['iduser' => $idUser]);
+        }
+
         $validated = $request->validate([
             'persen' => 'required|numeric|min:0|max:100',
             'status' => 'required|in:0,1',

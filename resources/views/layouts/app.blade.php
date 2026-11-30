@@ -4,7 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Sistem Supermarket')</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+            background-color: #fafaf9;
+            background-image:
+                linear-gradient(rgba(250, 250, 249, 0.60), rgba(250, 250, 249, 0.20)),
+                url('{{ asset('image/bg-toko.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #1c1917;
+        }
+        .font-angka {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
 </head>
 <body class="bg-white text-slate-800 antialiased">
     {{-- Konten halaman --}}
@@ -23,7 +47,7 @@
             <nav class="flex-1 px-3 py-4 space-y-6 overflow-y-auto text-sm">
                 @if (in_array($roleId, [1, 3, 4, 5]))
                     <div>
-                        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Data Master</p>
+                        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Data</p>
                         <div class="space-y-1">
                             @if (in_array($roleId, [1, 3, 4, 5]))
                                 <a href="{{ route('barang.index') }}"

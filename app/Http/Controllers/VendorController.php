@@ -35,6 +35,12 @@ class VendorController extends Controller
     {
         $vendor = Vendor::findOrFail($id);
         return view('vendor.edit', compact('vendor'));
+
+        $validated = $request->validate([
+            'nama_vendor' => 'required|string|max:100',
+            'badan_hukum' => 'required|in:P,C,U',
+            'status'      => 'required|in:0,1',
+        ]);
     }
 
     public function update(Request $request, $id)
